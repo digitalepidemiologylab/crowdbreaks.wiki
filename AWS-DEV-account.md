@@ -2,15 +2,15 @@
 
 #### Elasticsearch
 
-Elasticsearch console: http://search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com/
+Elasticsearch console: http://search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com/      
 Kibana: 
 
 #### EC2
 
-Server: crowdbreaks-logstash-dev
-DNS Name: ec2-52-57-239-79.eu-central-1.compute.amazonaws.com
-IP: 52.57.239.79
-ARN: arn:aws:ec2:eu-central-1:874942657130:i-0fd0ea865a1102515
+Server: crowdbreaks-logstash-dev    
+DNS Name: ec2-52-57-239-79.eu-central-1.compute.amazonaws.com     
+IP: 52.57.239.79    
+ARN: arn:aws:ec2:eu-central-1:874942657130:i-0fd0ea865a1102515    
 
 #### IAM User 
 
