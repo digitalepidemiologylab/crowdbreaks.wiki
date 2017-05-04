@@ -1,0 +1,107 @@
+### AWS Assets for DEV
+
+#### Elasticsearch
+
+
+#### EC2
+
+
+#### IAM User 
+
+### IAM Inline Policies
+
+EC2
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "Stmt1493896079000",
+            "Effect": "Allow",
+            "Action": [
+                "ec2:RunInstances",
+                "ec2:StartInstances",
+                "ec2:StopInstances",
+                "ec2:TerminateInstances"
+            ],
+            "Resource": [
+                "arn:aws:ec2:eu-central-1:874942657130:i-0fd0ea865a1102515"
+            ]
+        }
+    ]
+}
+```
+
+Elasticsearch
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "Stmt1493725418000",
+            "Effect": "Allow",
+            "Action": [
+                "es:*"
+            ],
+            "Resource": [
+                "arn:aws:es:us-east-1:874942657130:domain/crowdbreaks-dev"
+            ]
+        },
+        {
+            "Sid": "Stmt1493725418020",
+            "Effect": "Allow",
+            "Action": [
+                "es:ListDomainNames"
+            ],
+            "Resource": [
+                "*"
+            ]
+        }
+    ]
+}
+```
+
+S3 Policy
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowListingOfAllBuckets",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetBucketLocation",
+                "s3:ListAllMyBuckets"
+            ],
+            "Resource": "arn:aws:s3:::*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListBucket"
+            ],
+            "Resource": [
+                "arn:aws:s3:::crowdbreaks-dev"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::crowdbreaks-dev/*"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:*"
+            ],
+            "Resource": [
+                "arn:aws:s3:::crowdbreaks-dev/*"
+            ]
+        }
+    ]
+}
+```
