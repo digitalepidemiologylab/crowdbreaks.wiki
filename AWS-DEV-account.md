@@ -1,9 +1,9 @@
 ### AWS Assets for DEV
 
 #### Elasticsearch
-
+ARN: arn:aws:es:us-east-1:874942657130:domain/crowdbreaks-dev     
 Elasticsearch console: http://search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com/      
-Kibana: 
+Kibana: search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com/_plugin/kibana/     
 
 #### EC2
 
@@ -113,3 +113,10 @@ S3 Policy
     ]
 }
 ```
+
+On Bucket Policy
+
+
+Bucket CORS
+
+
