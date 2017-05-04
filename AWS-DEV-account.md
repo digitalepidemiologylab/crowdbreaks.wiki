@@ -115,8 +115,36 @@ ARN: arn:aws:iam::874942657130:user/crowdbreaks-dev
 ```
 
 #### On Bucket Policy
-
+```
+{
+	"Version": "2012-10-17",
+	"Id": "Policy1475226459696",
+	"Statement": [
+		{
+			"Sid": "Stmt1475226430533",
+			"Effect": "Allow",
+			"Principal": {
+				"AWS": [
+					"arn:aws:iam::874942657130:user/crowdbreaks-dev"
+				]
+			},
+			"Action": "s3:*",
+			"Resource": "arn:aws:s3:::crowdbreaks-dev"
+		}
+	]
+}
+```
 
 #### Bucket CORS
-
+```
+<!-- Sample policy -->
+<CORSConfiguration>
+	<CORSRule>
+		<AllowedOrigin>*</AllowedOrigin>
+		<AllowedMethod>GET</AllowedMethod>
+		<MaxAgeSeconds>3000</MaxAgeSeconds>
+		<AllowedHeader>Authorization</AllowedHeader>
+	</CORSRule>
+</CORSConfiguration>
+```
 
