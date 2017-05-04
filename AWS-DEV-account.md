@@ -1,24 +1,24 @@
 ### AWS Assets for DEV
 
-#### Elasticsearch
+### Elasticsearch
 ARN: ```arn:aws:es:us-east-1:874942657130:domain/crowdbreaks-dev   ```  
 Elasticsearch console: http://search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com/      
 Kibana: search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com/_plugin/kibana/     
 
-#### EC2
+### EC2
 
 Server: crowdbreaks-logstash-dev    
 DNS Name: ec2-52-57-239-79.eu-central-1.compute.amazonaws.com     
 IP: 52.57.239.79    
 ARN: arn:aws:ec2:eu-central-1:874942657130:i-0fd0ea865a1102515    
 
-#### IAM User 
+### IAM User 
 
 ARN: arn:aws:iam::874942657130:user/crowdbreaks-dev     
 
 ### IAM Inline Policies
 
-EC2
+#### EC2
 ```
 {
     "Version": "2012-10-17",
@@ -40,7 +40,7 @@ EC2
 }
 ```
 
-Elasticsearch
+#### Elasticsearch Service
 ```
 {
     "Version": "2012-10-17",
@@ -69,7 +69,7 @@ Elasticsearch
 }
 ```
 
-S3 Policy
+#### S3 Policy
 ```
 {
     "Version": "2012-10-17",
@@ -114,9 +114,9 @@ S3 Policy
 }
 ```
 
-On Bucket Policy
+#### On Bucket Policy
 
 
-Bucket CORS
+#### Bucket CORS
 
 
