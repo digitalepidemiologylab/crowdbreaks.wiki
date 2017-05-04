@@ -2,7 +2,10 @@
 
 ## Infrastructure
 
-Logstash   
+### Logstash Server 
+
+Ubuntu 16.04.2 LTS   
+
 http://www.devops-engineer.com/how-to-install-and-configure-logstash-in-aws/
 
 - Download the .pem file from One Password to ~/.ssh/
