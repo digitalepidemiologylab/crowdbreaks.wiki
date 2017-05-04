@@ -14,7 +14,7 @@ ARN: arn:aws:ec2:eu-central-1:874942657130:i-0fd0ea865a1102515
 
 #### IAM User 
 
-ARN: 
+ARN: arn:aws:iam::874942657130:user/crowdbreaks-dev     
 
 ### IAM Inline Policies
 
