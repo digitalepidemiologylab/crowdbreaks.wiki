@@ -1,11 +1,11 @@
 Setting up logstash on Ubuntu 16 EC2 instance:
 
 1. Install java 8
-`sudo apt-get update`
+`sudo apt-get update`  
 `sudo apt-get install default-jre`
 
 2. Download&install logstash binary
-`wget https://artifacts.elastic.co/downloads/logstash/logstash-5.4.0.deb` 
+`wget https://artifacts.elastic.co/downloads/logstash/logstash-5.4.0.deb`  
 `sudo dpkg -i /path/to/deb/file`
 
 Configuration files to be put under `/etc/logstash/conf.d/`. Executable under `usr/share/logstash/bin/logstash`.
