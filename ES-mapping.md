@@ -153,7 +153,7 @@
 
 ***
 A few comments:
-* Template is for tweets in english (make sure to change analyzer in `text` field
+* The template is for tweets in english (make sure to change analyzer in `text` field for other languages
 * All additional tweet related info should go into the `meta` field
 * The `_id` field in ES has been set to the `id` of the tweet. This is done using the `document_id` option in lo gstash's elasticsearch plugin.
 * All tweets contain a `project` field in case the indices will get merged at some point
