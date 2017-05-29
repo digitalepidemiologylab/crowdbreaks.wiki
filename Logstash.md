@@ -1,4 +1,6 @@
-# Setting up logstash on Ubuntu 16 EC2 instance:
+# Setting up logstash
+
+This is assuming you're on a Ubuntu 16 machine. For OSX use `brew install logstash`.
 
 1. Install java 8  
 `sudo apt-get update`  
