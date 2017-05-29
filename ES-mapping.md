@@ -153,9 +153,9 @@
 
 ***
 A few comments:
-* The template is for tweets in english (make sure to change analyzer in `text` field for other languages
+* The template is for tweets in English (make sure to change analyzer in `text` field for other languages
 * All additional tweet related info should go into the `meta` field
-* The `_id` field in ES has been set to the `id` of the tweet. This is done using the `document_id` option in lo gstash's elasticsearch plugin.
+* The `_id` field in ES has been set to the `id` of the tweet. This is done using the `document_id` option in logstash's elasticsearch plugin.
 * All tweets contain a `project` field in case the indices will get merged at some point
 * The `tags` field is an artefact created in logstash (using the `cloned` filter), can be ignored (haven't found a way to remove it)
 * As far as I could see the `@timestamp` is equal to Twitter's `created_at` field. This seems to be the case when using the logstash twitter input plugin. However, if historic tweets are collected and sent to ES this probably won't be the case (which is why the `created_at` field was mapped nevertheless.
