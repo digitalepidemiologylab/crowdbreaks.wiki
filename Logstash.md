@@ -140,7 +140,7 @@ The following script ensures that the index template is present on ES and indexe
 
 Note: This is a quick and dirty script which will be changed when a proper set-up with rails is working.
 
-```
+```bash
 #!/bin/sh
 elasticsearch_host="http://search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com"
 template_name="project"
