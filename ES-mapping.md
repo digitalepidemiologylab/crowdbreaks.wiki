@@ -160,4 +160,5 @@ A few comments:
 * The `tags` field is an artefact created in logstash (using the `cloned` filter), can be ignored (haven't found a way to remove it)
 * As far as I could see the `@timestamp` is equal to Twitter's `created_at` field. This seems to be the case when using the logstash twitter input plugin. However, if historic tweets are collected and sent to ES this probably won't be the case (which is why the `created_at` field was mapped nevertheless.
 * Visualization for `geo_shape` in Kibana possibly on it's way: https://github.com/elastic/kibana/pull/10937 At this point only visualization for `geo_point` (`coordinates` field) is supported
+* All template files go under `etc/logstash/es_templates`
 ***
