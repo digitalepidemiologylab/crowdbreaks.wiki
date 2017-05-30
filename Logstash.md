@@ -13,7 +13,7 @@ This is assuming you're on a Ubuntu 16 machine. For OSX use `brew install logsta
 Configuration files to be put under `/etc/logstash/conf.d/`. Executable under `usr/share/logstash/bin/logstash`.
 
 3. Start service (runs all files in the `conf.d` folder using  
-`systemctl start service.logstash`
+`systemctl start logstash.service`
 
 4. Check status using  
 `service logstash status`  
