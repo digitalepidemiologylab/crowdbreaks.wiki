@@ -1,4 +1,4 @@
-# Setting up logstash
+## Setting up logstash
 
 This is assuming you're on a Ubuntu 16 machine. For OSX use `brew install logstash`.
 
@@ -23,7 +23,7 @@ Server log can be viewed under `/var/log/logstash/`
 `systemctl stop logstash.service`
 
 
-# Logstash config file
+## Logstash config file
 Basic config:
 1. Collect full tweet objects based on keywords
 2. Clone every event
@@ -34,7 +34,7 @@ Basic config:
 Comments:
 * S3 is set up to create a new file every day. The file format is json_lines (http://jsonlines.org/). The `prefix` field allows to create a subfolder for each project.
 * Add mapping to ES before executing logstash using the command  
-`$ curl -XPUT localhost:9200/_template/project -d @path/to/template.json`
+`$ curl -XPUT localhost:9200/_template/project -d @path/to/template.json` (or run `launch.sh` script, see below)
 
 Example config:
 ```
@@ -130,5 +130,72 @@ output {
     }
   }
 }
+
+```
+
+## Launch script
+The following script ensures that the index template is present on ES and indexes for each project have been created before logstash is run. In order to launch a new project
+1. Create config file with name: `XX_index_name.conf` where `XX` is a two-letter language code (this might be used in the future for non-english templates, not yet implemented). If the index name starts with `project_...` the standard `project` mapping template will be used. Otherwise the `_default_` mapping will be used. This file will only contain the twitter input for logstash (subsequently merged with the `pipeline.conf` file). Make sure to add the project name in `tags` (which will be used for then index name creation and usage of the correct template).
+2. Run `sudo bash /etc/logstash/launch.sh` 
+
+Note: This is a quick and dirty script which will be changed when a proper set-up with rails is working.
+
+```
+#!/bin/sh
+elasticsearch_host="http://search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com"
+template_name="project"
+template_path="/etc/logstash/es_templates/"
+template_file_name="project_template.json"
+config_folder="/etc/logstash/conf.d/"
+
+# make sure all templates are synced with the es_templates folder
+echo -ne "Update templates...\r"
+response=$(curl -XPUT -s $elasticsearch_host/_template/$template_name -d @$template_path/$template_file_name)
+if [[ $response =~ '"acknowledged":true' ]]; then 
+  echo "Update templates... successful"; 
+else
+  echo "Updating template not successful"
+  return;
+fi
+
+# create index for each project
+existing_indexes=$(curl -XGET -s $elasticsearch_host/_cat/indices | awk '{print $3}')
+config_files=$(find $config_folder -type f -name "*.conf" -printf "%f\n")
+for project_file in $config_files; do
+  if [ $project_file != "pipeline.conf" ]; then
+    project=${project_file#*_}; project=${project%.conf}
+    exists=false
+    echo -ne "Creating index $project...\r"
+    for index in $existing_indexes; do
+      if [ $index == $project ]; then
+        echo "Creating index $project... not successful! Index $project already exists in ES."
+        exists=true
+        break
+      fi
+    done
+
+    # if index does not alrady exist
+    if [ "$exists" = false ]; then
+      response=$(curl -XPUT -s $elasticsearch_host/$project)
+      if [[ $response =~ '"acknowledged":true' ]]; then 
+        echo "Creating index $project... successful!"
+      else
+        echo "Creating index $project... not successful! Elasticsearch response: $response"
+      fi
+    fi
+  fi
+done
+
+# Launch service
+echo "Do you want to launch logstash? (y/n) -- You need to be sudo for this"
+read input_var
+if [ $input_var == "y" ]; then
+  echo "Starting logstash..."
+  systemctl start logstash.service
+elif [ $input_var == "n" ]; then
+  echo "Quitting.";
+else
+  echo "Invalid answer. Quitting";
+fi
 
 ```
