@@ -20,7 +20,7 @@ Configuration files to be put under `/etc/logstash/conf.d/`. Executable under `u
 Server log can be viewed under `/var/log/logstash/`
 
 5. Stop service using  
-`systemctl stop service.logstash`
+`systemctl stop logstash.service`
 
 
 # Logstash config file
