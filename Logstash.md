@@ -37,7 +37,10 @@ Comments:
 `$ curl -XPUT localhost:9200/_template/project -d @path/to/template.json` (or run `launch.sh` script, see below)
 
 Example config:
+
+Input config:
 ```
+# en_project_vaccine_sentiment.conf
 input {
   twitter {
     consumer_key => ***
@@ -51,7 +54,10 @@ input {
     tags => ["vaccine_sentiment"]
   }
 }
+```
 
+```
+# pipeline.conf
 #######
 # Inputs go in seperate files. This file contains filters and outputs only!
 #######
@@ -195,7 +201,7 @@ output {
 ## Launch script
 The following script ensures that the index template is present on ES and indexes for each project have been created before logstash is run. In order to launch a new project
 1. Create config file with name: `XX_index_name.conf` where `XX` is a two-letter language code (this might be used in the future for non-english templates, not yet implemented). If the index name starts with `project_...` the standard `project` mapping template will be used. Otherwise the `_default_` mapping will be used. This file will only contain the twitter input for logstash (subsequently merged with the `pipeline.conf` file). Make sure to add the project name in `tags` (which will be used for then index name creation and usage of the correct template).
-2. Run `sudo bash /etc/logstash/launch.sh` 
+2. On EC2 instance run `sudo bash /etc/logstash/launch.sh` 
 
 Note: This is a quick and dirty script which will be changed when a proper set-up with rails is working.
 
