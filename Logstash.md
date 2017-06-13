@@ -52,6 +52,10 @@ input {
   }
 }
 
+#######
+# Inputs go in seperate files. This file contains filters and outputs only!
+#######
+
 filter {
   mutate {
     add_field => { "project" => "%{tags[0]}" }
@@ -93,38 +97,93 @@ filter {
         }
       "
     }
+
+    # in order to not store geo_shape (leads to high index size) remove and replace by geo_point + radius
+    if ([place][bounding_box]) {
+      ruby {
+        code => '
+          # transfor array of bigint into floats
+          ev = event.get("[place][bounding_box][coordinates][0]")
+          ev = ev.collect { |lon, lat| 
+            [lon.to_f, lat.to_f]
+          }  
+
+          av_x = 0
+          av_y = 0
+          av_z = 0
+
+          ev.each{ |lon_d, lat_d|
+            # convert to radians
+            lon = lon_d * Math::PI / 180.0
+            lat = lat_d * Math::PI / 180.0
+
+            # transform to cartesian coords and sum up
+            av_x += Math.cos(lat) * Math.cos(lon)
+            av_y += Math.cos(lat) * Math.sin(lon)
+            av_z += Math.sin(lat)
+          }
+
+          # normalize
+          num_points = ev.length
+          av_x /= num_points
+          av_y /= num_points
+          av_z /= num_points
+
+          # transform back to polar coordinates
+          av_lat = (180 / Math::PI) * Math.atan2(av_z, Math.sqrt(av_x * av_x + av_y * av_y))
+          av_lon = (180 / Math::PI) * Math.atan2(av_y, av_x)
+
+          # add first coordinate to end in order to close the polygon (geo_json format requires this)
+          ev.push(ev[0])
+
+          # add geo_point field for middle of polygon
+          av_location = [av_lon, av_lat]
+          p "geo_shape is: ", ev
+          p "average location is: ", av_location
+          event.set("[place][average_location]", av_location)
+
+          # calculate approximate radius if polygon is approximated to be a circle (obviously wrong but for small areas gives an ok estimate)
+          # better would be to calculate area within polygon 
+          radius = ((av_lon - ev.transpose[0].max).abs + (av_lat - ev.transpose[1].max).abs)/2
+          event.set("[place][location_radius]", radius)
+          p "approximate radius is: ", radius
+          '
+      }
+      mutate {
+        # afterwards remove bounding_box
+        remove_field => ["[place][bounding_box]"]
+      }
+    } 
   }
 }
 
 output {
   if "cloned" in [type] {
-  # send to Elasticsearch
+    # send to Elasticsearch
     stdout { 
       codec => line {
         format => "Tweet by project %{project} sent to ES."
       }
     }
     elasticsearch {
-      hosts => "localhost:9200"
-      index => "project_%{project}"
-      template => "path/to/template.json"
-      template_name => "project"
-      document_type => "tweet"
-      document_id => "%{id}"
+      hosts => "search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com:80"
+        index => "project_%{project}"
+        document_type => "tweet"
+        document_id => "%{id}"
     }
   } else {
-  # Send full tweet as a backup to S3
+    # send to S3
     stdout { 
       codec => line {
         format => "Tweet by project %{project} sent to S3."
       }
     }
     s3 {
-      access_key_id => ***
-      secret_access_key => ***
+      access_key_id => "AKIAIFM334CPKDQQEBOQ"
+      secret_access_key => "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"
       region => "eu-central-1"
       bucket => "crowdbreaks-dev"
-      prefix => "projects/%{project}"
+      prefix => "tweets/%{project}/"
       time_file => 1440
       codec => "json_lines"
     }
