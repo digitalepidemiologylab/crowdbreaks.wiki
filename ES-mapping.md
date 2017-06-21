@@ -7,6 +7,9 @@
   },
   "mappings" : {
     "tweet" : {
+      "_all": {
+        "enabled": false
+      },
       "dynamic": false,
       "properties": {
         "@timestamp" : {
@@ -14,10 +17,6 @@
         },
         "id": {
           "type": "long"
-        },
-        "id_str": {
-          "type": "text",
-          "index": "not_analyzed"
         },
         "entities" : {
           "properties" : {
@@ -44,27 +43,21 @@
           "analyzer": "english"
         },
         "lang": {
-          "type": "text",
-          "index": "not_analyzed"
+          "type": "keyword"
         },
         "user": {
           "properties": {
             "name": {
-              "type": "text"
-            },
-            "id": {
-              "type": "long"
+              "type": "keyword"
             },
             "id_str": {
-              "type": "text",
-              "index": "not_analyzed"
+              "type": "keyword"
             },
             "screen_name": {
-              "type": "text",
-              "index": "not_analyzed"
+              "type": "keyword"
             },
             "lang": {
-              "type": "text"
+              "type": "keyword"
             },
             "description": {
               "type": "text",
@@ -74,12 +67,11 @@
               "type": "boolean"
             },
             "time_zone": {
-              "type": "text",
-              "index": "not_analyzed"
+              "type": "keyword",
+              "index": false
             },
             "location": {
-              "type": "text",
-              "index": "not_analyzed"
+              "type": "keyword"
             }
           }
         },
@@ -96,47 +88,49 @@
           "type": "integer"
         },
         "project": {
-          "type": "text"
+          "type": "keyword"
         },
         "tags": {
-          "type": "text"
+          "type": "keyword",
+          "index": false
         },
         "place": {
           "properties": {
-            "bounding_box": {
-              "type": "geo_shape",
-              "tree": "quadtree",
-              "precision": "1m",
-              "coerce": true
+            "average_location": {
+              "type": "geo_point"
+            },
+            "location_radius": {
+              "type": "float"
             },
             "id": {
-              "type": "text",
-              "index": "not_analyzed"
+              "type": "keyword"
             },
             "place_type": {
-              "type": "text"
+              "type": "keyword"
             },
             "full_name": {
-              "type": "text"
+              "type": "keyword"
             },
             "country": {
-              "type": "text"
+              "type": "keyword"
             },
             "country_code": {
-              "type": "text"
+              "type": "keyword",
+              "index": false
             },
             "place_type": {
-              "type": "text"
+              "type": "keyword",
+              "index": false
             }
           }
         },
         "type": {
-          "type": "text",
-          "index": "not_analyzed"
+          "type": "keyword",
+          "index": false
         },
         "timestamp_ms": {
-          "type": "text",
-          "index": "not_analyzed"
+          "type": "keyword",
+          "index": false
         },
         "meta": {
           "dynamic": "true",
@@ -158,7 +152,8 @@ A few comments:
 * The `_id` field in ES has been set to the `id` of the tweet. This is done using the `document_id` option in logstash's elasticsearch plugin.
 * All tweets contain a `project` field in case the indices will get merged at some point
 * The `tags` field is an artefact created in logstash (using the `cloned` filter), can be ignored (haven't found a way to remove it)
-* As far as I could see the `@timestamp` is equal to Twitter's `created_at` field. This seems to be the case when using the logstash twitter input plugin. However, if historic tweets are collected and sent to ES this probably won't be the case (which is why the `created_at` field was mapped nevertheless.
-* Visualization for `geo_shape` in Kibana possibly on it's way: https://github.com/elastic/kibana/pull/10937 At this point only visualization for `geo_point` (`coordinates` field) is supported
+* As far as I could see the `@timestamp` is equal to Twitter's `created_at` field. This seems to be the case when using the logstash twitter input plugin. However, if historic tweets are collected and sent to ES this won't be the case (which is why the `created_at` field was mapped nevertheless.)
+* Visualization for `geo_shape` in Kibana possibly on it's way: https://github.com/elastic/kibana/pull/10937 At this point only visualization for `geo_point` (`coordinates` field) is supported.
+* Place field (`geo_shape`) was removed (due to using excessive storage size) and approximated by calculating the center of the polygon and storing it under the `average_location` and `location_radius` field. The location radius gives an indication of the size of the place which was mentioned in the tweet.
 * All template files go under `etc/logstash/es_templates`
 ***
