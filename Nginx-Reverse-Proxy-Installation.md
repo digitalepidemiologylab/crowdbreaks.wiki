@@ -114,7 +114,7 @@ Create password file
 sudo apt-get install apache2-utils
 sudo mkdir /etc/nginx/passwd
 sudo htpasswd -c /etc/nginx/passwd/elasticsearch.pwd elasticsearch
-chmod 0755 /etc/nginx/passwd/elasticsearch.pwd
+sudo chmod 0755 /etc/nginx/passwd/elasticsearch.pwd
 ```
 
 Add to config
