@@ -2,7 +2,7 @@
 
 #### IP Whitelisting
 
-All of EPFL IP addresses are whitelisted
+All of EPFL IP addresses are whitelisted (128.178.0.0/15)
 
 The public ip addresses range available at EPFL is 128.178.0.0/15 which cover ip addresses 128.178.0.0 to 128.179.255.255.
 
