@@ -45,9 +45,7 @@ Restart server
 sudo shutdown -r now
 ```
 
-
-
-#### Install Nginx as a reverse proxy
+### Install Nginx as a reverse proxy
 
 ```
 sudo apt-get update
@@ -61,13 +59,14 @@ sudo ufw allow http
 sudo ufw allow https
 ```
 
-#### Register Subdomain
+#### Register Subdomains
 
+- At namecheap
 - use A record
 - elasticsearch.crowdbreaks.org
+- logstash.crowdbreaks.org
 
-Nginx should be running on elasticsearch.crowdbreaks.org
-Secure and open port
+Nginx should now be running on elasticsearch.crowdbreaks.org and logstash.crowdbreaks.org
 
 #### Configure Nginx for elasticsearch.crowdbreaks.org
 
