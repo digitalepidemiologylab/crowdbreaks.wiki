@@ -14,8 +14,11 @@ Geneva Campus Biotech only addresses were not chosen so the cluster can be acces
 128.178.51.0/24 (128.178.51.0 to 128.178.51.255)
 128.178.84.0/24 (128.178.84.0 to 128.178.84.255)
 
-
 ### EC2 Logstach / Reverse Proxy 
+
+#### Monitoring
+
+- LogDNA - console is in the Heroku addon
 
 #### Security 
 
