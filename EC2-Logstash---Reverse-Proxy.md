@@ -3,4 +3,4 @@
 - **t2.small**, 30GB root drive (no EBS) 
 - AWS Region: **Frankfurt**
 - IP **35.156.47.70**
-- Domain: logstash.crowdbreaks.
+- Domain: logstash.crowdbreaks.org
