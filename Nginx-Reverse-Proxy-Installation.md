@@ -70,7 +70,6 @@ Nginx should now be running on elasticsearch.crowdbreaks.org and logstash.crowdb
 
 #### Configure Nginx for elasticsearch.crowdbreaks.org
 
-https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-server-blocks-virtual-hosts-on-ubuntu-16-04
 
 ```
 sudo mkdir -p /var/www/elasticsearch.crowdbreaks.org/html
@@ -131,6 +130,10 @@ sudo vim /etc/nginx/sites-available/elasticsearch.crowdbreaks.org
             auth_basic_user_file /etc/nginx/passwd/elasticsearch.pwd;
         }
 ```
+
+#### References
+
+https://www.digitalocean.com/community/tutorials/how-to-set-up-nginx-server-blocks-virtual-hosts-on-ubuntu-16-04
 
 http://www.minvolai.com/blog/2014/08/Setting-up-a-Secure-Single-Node-Elasticsearch-server-behind-Nginx/Setting-up-a-Secure-Single-Node-Elasticsearch-server-behind-Nginx/
 
