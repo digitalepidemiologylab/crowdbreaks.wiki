@@ -123,8 +123,8 @@ sudo vim /etc/nginx/sites-available/elasticsearch.crowdbreaks.org
        location / {
             rewrite ^/(.*) /$1 break;
             proxy_ignore_client_abort on;
-            proxy_pass http://localhost:9200;
-            proxy_redirect http://localhost:9200 https://elasticsearch.crowdbreaks.org/;
+            proxy_pass search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com;
+            proxy_redirect search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com  https://elasticsearch.crowdbreaks.org/;
             proxy_set_header X-Real-IP  $remote_addr;
             proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
             proxy_set_header Host $http_host;
