@@ -8,3 +8,4 @@
 - AWS Domain: **ec2-35-156-47-70.eu-central-1.compute.amazonaws.com**
 
 [[ SSH Access ]]   
+[[ Nginx Reverse Proxy ]]    
