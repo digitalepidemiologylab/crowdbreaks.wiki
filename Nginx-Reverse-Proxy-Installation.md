@@ -75,6 +75,7 @@ Nginx should now be running on elasticsearch.crowdbreaks.org and logstash.crowdb
 sudo mkdir -p /var/www/elasticsearch.crowdbreaks.org/html
 sudo cp /var/www/html/index.nginx-debian.html /var/www/elasticsearch.crowdbreaks.org/html/index.html
 vim /var/www/elasticsearch.crowdbreaks.org/html/index.html
+( Edit the index.html to indicate we are on elasticsearch.crowdbreaks.org)
 sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/elasticsearch.crowdbreaks.org
 sudo vim /etc/nginx/sites-available/elasticsearch.crowdbreaks.org
 ln -s /etc/nginx/sites-available/elasticsearch.crowdbreaks.org /etc/nginx/sites-enabled/
@@ -87,6 +88,7 @@ ln -s /etc/nginx/sites-available/elasticsearch.crowdbreaks.org /etc/nginx/sites-
 sudo mkdir -p /var/www/logstash.crowdbreaks.org/html
 sudo cp /var/www/html/index.nginx-debian.html /var/www/logstash.crowdbreaks.org/html/index.html
 vim /var/www/logstash.crowdbreaks.org/html/index.html
+( Edit the index.html to indicate we are on logstash.crowdbreaks.org)
 sudo cp /etc/nginx/sites-available/logstash.crowdbreaks.org /etc/nginx/sites-available/logstash.crowdbreaks.org
 sudo vim /etc/nginx/sites-available/logstash.crowdbreaks.org
 ln -s /etc/nginx/sites-available/logstash.crowdbreaks.org /etc/nginx/sites-enabled/
