@@ -23,6 +23,7 @@ Geneva Campus Biotech only addresses were not chosen so the cluster can be acces
 #### Security 
 
 - Whitelisted to EPFL IPs, posts 22, 80 and 443 open. 
+- AWS Security group: crowdbreaks-security
 
 ### Heroku
 
