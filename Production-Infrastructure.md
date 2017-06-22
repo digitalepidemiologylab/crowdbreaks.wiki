@@ -17,6 +17,9 @@ Geneva Campus Biotech only addresses were not chosen so the cluster can be acces
 
 ### EC2 Logstach / Reverse Proxy 
 
+#### Security 
+
+- Whitelisted to EPFL IPs, posts 22, 80 and 443 open. 
 
 ### Heroku
 
