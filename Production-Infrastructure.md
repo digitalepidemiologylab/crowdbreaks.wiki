@@ -20,6 +20,7 @@ Geneva Campus Biotech only addresses were not chosen so the cluster can be acces
 - **t2.small**, 30GB root drive (no EBS) 
 - AWS Region: **Frankfurt**
 - IP **35.156.47.70**
+- Domain: logstash.crowdbreaks.
 
 #### Monitoring
 
