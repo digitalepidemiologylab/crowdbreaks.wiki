@@ -5,7 +5,7 @@
 
 #### IP Whitelisting
 
-All of EPFL IP addresses are whitelisted (128.178.0.0/15)
+All of EPFL IP addresses are whitelisted: **128.178.0.0/15**
 
 The public ip addresses range available at EPFL is 128.178.0.0/15 which cover ip addresses 128.178.0.0 to 128.179.255.255.
 
@@ -23,8 +23,8 @@ Geneva Campus Biotech only addresses were not chosen so the cluster can be acces
 #### Security 
 
 - Whitelisted to EPFL IPs, posts 22, 80 and 443 open. 
-- AWS Security group: crowdbreaks-security
-- Security Keypair: crowdbreaks (it is in 1Password)
+- AWS Security group: **crowdbreaks-security**
+- Security Keypair: **crowdbreaks** (it is in 1Password)
 
 ### Heroku
 
