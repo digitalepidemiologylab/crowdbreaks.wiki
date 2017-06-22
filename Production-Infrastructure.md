@@ -1,5 +1,8 @@
 ### AWS Elasticsearch Cluster
 
+* Elasticsearch domain: crowdbreaks-prd
+* AWS Region: Frankfurt
+
 #### IP Whitelisting
 
 All of EPFL IP addresses are whitelisted (128.178.0.0/15)
