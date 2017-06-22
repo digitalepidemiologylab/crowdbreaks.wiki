@@ -17,15 +17,15 @@ chmod 600 crowdbreaks.pem
 ```
 - Create a config file at  ~/.ssh/config
 ```
-host crowdbreaks-logstash-dev
-  Hostname ec2-52-57-239-79.eu-central-1.compute.amazonaws.com
+host crowdbreaks-logstash-prd
+  Hostname ec2-35-156-47-70.eu-central-1.compute.amazonaws.com
   User ubuntu
-  IdentityFile ~/.ssh/crowdbreaks-logstash-dev.pem
+  IdentityFile ~/.ssh/crowdbreaks.pem
 ```
 
 Connect
 ```
-ssh crowdbreaks-logstash-dev
+ssh crowdbreaks-logstash-prd
 ``` 
 
 Guide    
