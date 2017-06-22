@@ -1,5 +1,6 @@
 * Elasticsearch domain: crowdbreaks-prd
 * AWS Region: Frankfurt
+* Elasticsearch bare url: http://search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com/
 
 #### IP Whitelisting
 
