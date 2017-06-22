@@ -4,12 +4,6 @@
 
 [[ EC2 Logstash / Reverse Proxy ]]   
 
-- Name **crowdbreaks-logstash-prd**
-- **t2.small**, 30GB root drive (no EBS) 
-- AWS Region: **Frankfurt**
-- IP **35.156.47.70**
-- Domain: logstash.crowdbreaks.
-
 #### Monitoring
 
 - LogDNA - console is in the Heroku addon
