@@ -9,12 +9,11 @@
 
 Ubuntu 16.04.2 LTS   
 
-http://www.devops-engineer.com/how-to-install-and-configure-logstash-in-aws/
-
-- Download the .pem file from One Password to ~/.ssh/
+- Download the **crowdbreaks.pem** file from One Password to ~/.ssh/
+- This **.pem** file is used for both DEV and PRD access
 - Change the permissions 
 ```
-chmod 600 crowdbreaks-logstash-dev.pem 
+chmod 600 crowdbreaks.pem 
 ```
 - Create a config file at  ~/.ssh/config
 ```
