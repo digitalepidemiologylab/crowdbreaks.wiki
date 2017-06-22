@@ -16,6 +16,10 @@ Geneva Campus Biotech only addresses were not chosen so the cluster can be acces
 
 ### EC2 Logstach / Reverse Proxy 
 
+- Name **crowdbreaks-logstash-prd**
+- **t2.small**, 30GB root drive (no EBS) 
+- AWS Region: **Frankfurt**
+
 #### Monitoring
 
 - LogDNA - console is in the Heroku addon
