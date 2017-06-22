@@ -34,4 +34,5 @@ Geneva Campus Biotech only addresses were not chosen so the cluster can be acces
 
 ### Heroku
 
-
+- Domain **crowdbreaks.org**
+- SSL Cert via SSL Mate [Instructions](https://github.com/salathegroup/documentation_web/wiki/SSL-on-Heroku-(with-SSL-mate))
