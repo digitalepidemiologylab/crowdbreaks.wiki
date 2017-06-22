@@ -76,9 +76,10 @@ sudo mkdir -p /var/www/elasticsearch.crowdbreaks.org/html
 sudo cp /var/www/html/index.nginx-debian.html /var/www/elasticsearch.crowdbreaks.org/html/index.html
 sudo vim /var/www/elasticsearch.crowdbreaks.org/html/index.html
 ( Edit the index.html to indicate we are on elasticsearch.crowdbreaks.org)
+
 sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/elasticsearch.crowdbreaks.org
 sudo vim /etc/nginx/sites-available/elasticsearch.crowdbreaks.org
-ln -s /etc/nginx/sites-available/elasticsearch.crowdbreaks.org /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/elasticsearch.crowdbreaks.org /etc/nginx/sites-enabled/
 ```
 
 #### Configure Nginx for logstash.crowdbreaks.org
