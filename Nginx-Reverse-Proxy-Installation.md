@@ -1,10 +1,8 @@
 ### Overview
 
+### Update packages
+
 The Reverse Proxy is already installed, so these instructions are purely for reference.
-
-### Configure Firewall
-
-Update packages
 
 ```bash
 sudo apt-get update
@@ -13,31 +11,9 @@ sudo apt-get autoremove -y
 sudo apt-get install ufw -y
 ```
 
-Turn on firewall
-```
-sudo ufw default deny incoming
-sudo ufw default allow outgoing
-sudo ufw allow 22
-sudo ufw allow http
-sudo ufw allow https
-sudo ufw enable
-```
+### Configure Firewall
 
-
-Get a status
-```
-sudo ufw status numbered
-Status: active
-
-     To                         Action      From
-     --                         ------      ----
-[ 1] 22                         ALLOW IN    Anywhere
-[ 2] 80                         ALLOW IN    Anywhere
-[ 3] 443                        ALLOW IN    Anywhere
-[ 4] 22 (v6)                    ALLOW IN    Anywhere (v6)
-[ 5] 80 (v6)                    ALLOW IN    Anywhere (v6)
-[ 6] 443 (v6)                   ALLOW IN    Anywhere (v6)
-```
+- Use AWS Firewall
 
 
 Restart server
