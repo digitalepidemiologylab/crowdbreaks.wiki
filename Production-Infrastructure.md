@@ -14,6 +14,11 @@
 - AWS Security group: **crowdbreaks-security**
 - Security Keypair: **crowdbreaks** (it is in 1Password)
 
+#### Whitelisting
+
+- EPFL all IPS(CIDR): **128.178.0.0/15**
+- Heroku crowdbreaks-prd: **79.125.110.199/32**
+
 ### Heroku
 
 - Domain **crowdbreaks.org**
