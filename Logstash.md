@@ -185,8 +185,8 @@ output {
       }
     }
     s3 {
-      access_key_id => "AKIAIFM334CPKDQQEBOQ"
-      secret_access_key => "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"
+      access_key_id => ***
+      secret_access_key => ***
       region => "eu-central-1"
       bucket => "crowdbreaks-dev"
       prefix => "tweets/%{project}/"
