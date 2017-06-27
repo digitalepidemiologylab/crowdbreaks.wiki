@@ -74,7 +74,7 @@ filter {
       # NOTE: due to the logstash ruby event API not being able to remove subfields, those are individually removed here
 
       # remove single fields
-      remove_field => ["contributors", "filter_level", "geo", "scopes", "is_quote_status", "@version", "possibly_sensitive", "truncated", "source", "display_text_range"]
+      remove_field => ["id_str", "contributors", "filter_level", "geo", "scopes", "is_quote_status", "@version", "possibly_sensitive", "truncated", "source", "display_text_range"]
 
       # remove all entities but hashtags
       remove_field => ["[entities][symbols]", "[entities][urls]", "[entities][user_mentions]", "[entities][media]"]
@@ -85,7 +85,7 @@ filter {
         "[user][profile_background_color]", "[user][profile_background_image_url]", "[user][profile_background_image_url_https]", "[user][profile_background_tile]", "[user][profile_banner_url]",
         "[user][profile_image_url]", "[user][profile_image_url_https]", "[user][profile_link_color]", "[user][profile_sidebar_border_color]", "[user][profile_sidebar_fill_color]", "[user][profile_text_color]",
         "[user][profile_use_background_image]", "[user][protected]", "[user][status]", "[user][statuses_count]", "[user][withheld_in_countries]", "[user][verified]", "[user][withheld_scope]",
-        "[user][url]", "[user][utc_offset]"]
+        "[user][url]", "[user][utc_offset]", "[user][id]"]
 
       # remove parts of the place hash
       remove_field => ["[place][attributes]", "[place][name]", "[place][url]"]
@@ -172,10 +172,10 @@ output {
       }
     }
     elasticsearch {
-      hosts => "search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com:80"
-        index => "project_%{project}"
-        document_type => "tweet"
-        document_id => "%{id}"
+      hosts => "http://search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com:80"
+      index => "project_%{project}"
+      document_type => "tweet"
+      document_id => "%{id}"
     }
   } else {
     # send to S3
@@ -188,7 +188,7 @@ output {
       access_key_id => ***
       secret_access_key => ***
       region => "eu-central-1"
-      bucket => "crowdbreaks-dev"
+      bucket => "crowdbreaks-prd"
       prefix => "tweets/%{project}/"
       time_file => 1440
       codec => "json_lines"
