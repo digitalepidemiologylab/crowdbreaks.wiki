@@ -2,13 +2,34 @@
 * AWS Region: Frankfurt
 * Elasticsearch bare url: http://search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com/
 
-#### IP Whitelisting
+#### Security Policy
 
-All of EPFL IP addresses are whitelisted: **128.178.0.0/15**
-
-The public ip addresses range available at EPFL is 128.178.0.0/15 which cover ip addresses 128.178.0.0 to 128.179.255.255.
-
-Geneva Campus Biotech only addresses were not chosen so the cluster can be accessed via EPFL VPN.
-
-128.178.51.0/24 (128.178.51.0 to 128.178.51.255)
-128.178.84.0/24 (128.178.84.0 to 128.178.84.255)
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "*"
+      },
+      "Action": "es:*",
+      "Resource": "arn:aws:es:eu-central-1:874942657130:domain/crowdbreaks-prd/*",
+      "Condition": {
+        "IpAddress": {
+          "aws:SourceIp": "35.156.47.70/32"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::874942657130:user/crowdbreaks-prd"
+      },
+      "Action": "es:*",
+      "Resource": "arn:aws:es:eu-central-1:874942657130:domain/crowdbreaks-prd/*"
+    }
+  ]
+}
+```
