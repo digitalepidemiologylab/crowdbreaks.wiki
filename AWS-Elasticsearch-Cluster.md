@@ -6,7 +6,7 @@
 
 #### Heroku 
 
-- Via a gem and IAM user
+- Via a signing gem and IAM user
 
 #### Kibana / Elasticsearch Web Console
 
