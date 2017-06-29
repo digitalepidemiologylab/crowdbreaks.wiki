@@ -17,7 +17,7 @@
 - Via IP whitelisting for the logstash box
 
 
-#### Security Policy
+### Security Policy Implemented
 
 The Elasticsearch cluster will accept direct traffic only from:
 
