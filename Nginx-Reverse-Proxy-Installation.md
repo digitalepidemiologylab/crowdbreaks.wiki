@@ -29,12 +29,6 @@ sudo apt-get install nginx
 sudo service nginx start
 ```
 
-#### Open ports
-```
-sudo ufw allow http
-sudo ufw allow https
-```
-
 #### Register Subdomains
 
 - At namecheap
@@ -98,17 +92,29 @@ Add to config
 ```
 sudo vim /etc/nginx/sites-available/elasticsearch.crowdbreaks.org
 
-       location / {
+  server {
+	listen 80;
+	listen [::]:80;
+
+	root /var/www/elasticsearch.crowdbreaks.org/html;
+	index index.html index.htm index.nginx-debian.html;
+	server_name elasticsearch.crowdbreaks.org www.elasticsearch.crowdbreaks.org;
+
+	location / {
             rewrite ^/(.*) /$1 break;
             proxy_ignore_client_abort on;
-            proxy_pass search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com;
-            proxy_redirect search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com  https://elasticsearch.crowdbreaks.org/;
+            proxy_pass http://search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com;
+            proxy_redirect http://search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com  https://elasticsearch.crowdbreaks.org/;
             proxy_set_header X-Real-IP  $remote_addr;
             proxy_set_header X-Forward-For $proxy_add_x_forwarded_for;
             proxy_set_header Host $http_host;
+            proxy_set_header Authorization "";
+            proxy_hide_header Authorization;
             auth_basic "Elasticsearch Authentication";
             auth_basic_user_file /etc/nginx/passwd/elasticsearch.pwd;
-        }
+	}
+
+}
 ```
 
 #### References
