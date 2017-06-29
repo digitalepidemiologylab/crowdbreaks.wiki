@@ -2,7 +2,28 @@
 * AWS Region: Frankfurt
 * Elasticsearch bare url: http://search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com/
 
+### Access Required
+
+#### Heroku 
+
+- Via a gem and IAM user
+
+#### Kibana / Elasticsearch Web Console
+
+- Via Nginx reverse proxy on the logstash box
+
+#### Logstash
+
+- Via IP whitelisting for the logstash box
+
+
 #### Security Policy
+
+The Elasticsearch cluster will accept direct traffic only from:
+
+- crowdbreaks-prd IAM user
+- Logstash box
+
 
 ```
 {
