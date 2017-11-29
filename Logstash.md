@@ -1,40 +1,35 @@
 ## Setting up logstash
 
 This is assuming you're on a Ubuntu 16 machine. For OSX use `brew install logstash`.
-
-1. Install java 8  
-`sudo apt-get update`  
-`sudo apt-get install default-jre`
-
-2. Download&install logstash binary  
-`wget https://artifacts.elastic.co/downloads/logstash/logstash-5.4.0.deb`  
-`sudo dpkg -i /path/to/deb/file`
+```
+sudo apt-get update
+sudo apt-get install default-jre
+cd && sudo mkdir downloads && cd downloads
+wget https://artifacts.elastic.co/downloads/logstash/logstash-5.4.0.deb
+sudo dpkg -i logstash-5.4.0.deb
+```
 
 Configuration files to be put under `/etc/logstash/conf.d/`. Executable under `usr/share/logstash/bin/logstash`.
 
-3. Start service (runs all files in the `conf.d` folder using  
+Start service (runs all files in the `conf.d` folder using:
 `systemctl start logstash.service`
 
-4. Check status using  
+Check status using: 
 `service logstash status`  
-Server log can be viewed under `/var/log/logstash/`
 
-5. Stop service using  
+Server log can be viewed under: `/var/log/logstash/`
+
+Stop service using: 
 `systemctl stop logstash.service`
 
 
 ## Logstash config file
 Basic config:
 1. Collect full tweet objects based on keywords
-2. Clone every event
-3. Prune fields of cloned event to only leave certain fields (code is very hacky but seems to be the only way to do this. There is a prune filter plugin which allows whitelisting of fields but doesn't work for nested subfields. Therefore fields had to be removed individually).
-4. Send full tweet object to S3
-5. Send pruned (cloned) object to ES. 
+2. Add project tag in Filter
+3. Output to S3 and Redis (to be processed in crowdbreaks-flask-api)
 
-Comments:
-* S3 is set up to create a new file every day. The file format is json_lines (http://jsonlines.org/). The `prefix` field allows to create a subfolder for each project.
-* Add mapping to ES before executing logstash using the command  
-`$ curl -XPUT localhost:9200/_template/project -d @path/to/template.json` (or run `launch.sh` script, see below)
+S3 is set up to create a new file every day. The file format is json_lines (http://jsonlines.org/). The `prefix` field allows to create a subfolder for each project.
 
 Example config:
 
@@ -62,137 +57,32 @@ input {
 # Inputs go in seperate files. This file contains filters and outputs only!
 #######
 
+
 filter {
   mutate {
     add_field => { "project" => "%{tags[0]}" }
   }
-  clone {
-    clones => [ "cloned" ]
-  }
-  if "cloned" in [type] {
-    mutate {
-      # NOTE: due to the logstash ruby event API not being able to remove subfields, those are individually removed here
-
-      # remove single fields
-      remove_field => ["id_str", "contributors", "filter_level", "geo", "scopes", "is_quote_status", "@version", "possibly_sensitive", "truncated", "source", "display_text_range"]
-
-      # remove all entities but hashtags
-      remove_field => ["[entities][symbols]", "[entities][urls]", "[entities][user_mentions]", "[entities][media]"]
-
-      # remove most of the user hash
-      remove_field => ["[user][contributors_enabled]", "[user][created_at]", "[user][default_profile]", "[user][default_profile_image]", "[user][entities]", "[user][favourites_count]", 
-        "[user][follow_request_sent]", "[user][following]", "[user][followers_count]", "[user][friends_count]", "[user][is_translator]", "[user][listed_count]", "[user][notifications]",
-        "[user][profile_background_color]", "[user][profile_background_image_url]", "[user][profile_background_image_url_https]", "[user][profile_background_tile]", "[user][profile_banner_url]",
-        "[user][profile_image_url]", "[user][profile_image_url_https]", "[user][profile_link_color]", "[user][profile_sidebar_border_color]", "[user][profile_sidebar_fill_color]", "[user][profile_text_color]",
-        "[user][profile_use_background_image]", "[user][protected]", "[user][status]", "[user][statuses_count]", "[user][withheld_in_countries]", "[user][verified]", "[user][withheld_scope]",
-        "[user][url]", "[user][utc_offset]", "[user][id]"]
-
-      # remove parts of the place hash
-      remove_field => ["[place][attributes]", "[place][name]", "[place][url]"]
-    }
-
-    # remove all in_reply_to fields (only works for level-1 keys)
-    ruby {
-      code => "
-        event.to_hash.keys.each { |k|
-          event.remove(k) if k.start_with?('in_reply_to_')
-          event.remove(k) if k.start_with?('quoted_status')
-          event.remove(k) if k.start_with?('retweet')
-          event.remove(k) if k.start_with?('favorite')
-          event.remove(k) if k.start_with?('extended')
-        }
-      "
-    }
-
-    # in order to not store geo_shape (leads to high index size) remove and replace by geo_point + radius
-    if ([place][bounding_box]) {
-      ruby {
-        code => '
-          # transfor array of bigint into floats
-          ev = event.get("[place][bounding_box][coordinates][0]")
-          ev = ev.collect { |lon, lat| 
-            [lon.to_f, lat.to_f]
-          }  
-
-          av_x = 0
-          av_y = 0
-          av_z = 0
-
-          ev.each{ |lon_d, lat_d|
-            # convert to radians
-            lon = lon_d * Math::PI / 180.0
-            lat = lat_d * Math::PI / 180.0
-
-            # transform to cartesian coords and sum up
-            av_x += Math.cos(lat) * Math.cos(lon)
-            av_y += Math.cos(lat) * Math.sin(lon)
-            av_z += Math.sin(lat)
-          }
-
-          # normalize
-          num_points = ev.length
-          av_x /= num_points
-          av_y /= num_points
-          av_z /= num_points
-
-          # transform back to polar coordinates
-          av_lat = (180 / Math::PI) * Math.atan2(av_z, Math.sqrt(av_x * av_x + av_y * av_y))
-          av_lon = (180 / Math::PI) * Math.atan2(av_y, av_x)
-
-          # add first coordinate to end in order to close the polygon (geo_json format requires this)
-          ev.push(ev[0])
-
-          # add geo_point field for middle of polygon
-          av_location = [av_lon, av_lat]
-          p "geo_shape is: ", ev
-          p "average location is: ", av_location
-          event.set("[place][average_location]", av_location)
-
-          # calculate approximate radius if polygon is approximated to be a circle (obviously wrong but for small areas gives an ok estimate)
-          # better would be to calculate area within polygon 
-          radius = ((av_lon - ev.transpose[0].max).abs + (av_lat - ev.transpose[1].max).abs)/2
-          event.set("[place][location_radius]", radius)
-          p "approximate radius is: ", radius
-          '
-      }
-      mutate {
-        # afterwards remove bounding_box
-        remove_field => ["[place][bounding_box]"]
-      }
-    } 
-  }
 }
-
 output {
-  if "cloned" in [type] {
-    # send to Elasticsearch
-    stdout { 
-      codec => line {
-        format => "Tweet by project %{project} sent to ES."
-      }
-    }
-    elasticsearch {
-      hosts => "http://search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com:80"
-      index => "project_%{project}"
-      document_type => "tweet"
-      document_id => "%{id}"
-    }
-  } else {
-    # send to S3
-    stdout { 
-      codec => line {
-        format => "Tweet by project %{project} sent to S3."
-      }
-    }
-    s3 {
-      access_key_id => ***
-      secret_access_key => ***
-      region => "eu-central-1"
-      bucket => "crowdbreaks-prd"
-      prefix => "tweets/%{project}/"
-      time_file => 1440
-      codec => "json_lines"
-    }
+  redis {
+    host => "127.0.0.1"
+    port => 6389
+    data_type => list
+    codec => "json"
+    key => 'crowdbreaks:logstash'
+    id => "%{id}"
+    db => 0
+    password => ***
+  }
+  
+  s3 {
+    access_key_id => ***
+    secret_access_key => ***
+    region => "eu-central-1"
+    bucket => "crowdbreaks-prd"
+    prefix => "tweets/%{project}/"
+    time_file => 1440
+    codec => "json_lines"
   }
 }
 
