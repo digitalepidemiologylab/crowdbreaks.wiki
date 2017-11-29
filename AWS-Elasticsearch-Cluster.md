@@ -35,11 +35,10 @@ NOTE:
 - Via Nginx reverse proxy on the logstash box
 - Access kibana via `http://elasticsearch.crowdbreaks.org/_plugin/kibana` and username/password
 
-#### Logstash
+#### Flask API
 
-- Via IP whitelisting for the logstash box
-- From the EC2 we can directly curl the bare url 
-- Logstash requires therefore no signing of requests and output traffic will be sent directly to the bare-url as follows: `hosts => "search-crowdbreaks-dev-mr44uf7ey2tjbawudfdgd5jrxa.us-east-1.es.amazonaws.com:80"`
+- Using basic auth
+- Forward proxy to `crowdbreaks-flask-api`
 
 ### Security Policy Implemented
 
