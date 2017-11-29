@@ -157,3 +157,5 @@ A few comments:
 * Place field (`geo_shape`) was removed (due to using excessive storage size) and approximated by calculating the center of the polygon and storing it under the `average_location` and `location_radius` field. The location radius gives an indication of the size of the place which was mentioned in the tweet.
 * All template files go under `etc/logstash/es_templates`
 ***
+
+The most recent template can be found in [crowdbreaks-flask-api](https://github.com/salathegroup/crowdbreaks-flask-api/tree/master/elastic_search/templates) github.
