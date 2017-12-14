@@ -1,6 +1,27 @@
 ## Setting up logstash
 
-This is assuming you're on a Ubuntu 16 machine. For OSX use `brew install logstash`.
+### Development (MacOSX)
+```
+brew install logstash
+```
+Run logstash from config file:
+
+```
+/usr/local
+```
+
+Run logstash as daemon:
+```
+brew tap homebrew/services
+brew services start logstash
+```
+Logfile under: `/usr/local/var/log/logstash.log`
+
+
+
+
+### Production (Ubuntu 16)
+
 ```
 sudo apt-get update
 sudo apt-get install default-jre
