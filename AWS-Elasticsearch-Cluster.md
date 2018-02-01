@@ -4,7 +4,7 @@
 
 ### Access Required
 
-#### Heroku 
+#### Signed requests from Heroku (not used anymore, instead use API calls)
 
 - Via a signing gem and IAM user:
 User gem `faraday_middleware-aws-signers-v4` which provides signed requests for AWS. Initializer for the Crowdbreaks::Client has to be done using the bare host url + port (80) like so:
@@ -26,54 +26,7 @@ end
 
 ```
 
-NOTE: 
-- Access from Heroku to Elasticsearch via Nginx proxy did not work (possibly a problem with the proxy config).
-- Testing ES is possible under `/test` 
-
 #### Kibana / Elasticsearch Web Console
 
 - Via Nginx reverse proxy on the logstash box
 - Access kibana via `http://elasticsearch.crowdbreaks.org/_plugin/kibana` and username/password
-
-#### Flask API
-
-- Using basic auth
-- Forward proxy to `crowdbreaks-flask-api`
-
-### Security Policy Implemented
-
-The Elasticsearch cluster will accept direct traffic only from:
-
-- crowdbreaks-prd IAM user
-- Logstash box
-
-
-```
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "",
-      "Effect": "Allow",
-      "Principal": {
-        "AWS": "*"
-      },
-      "Action": "es:*",
-      "Resource": "arn:aws:es:eu-central-1:874942657130:domain/crowdbreaks-prd/*",
-      "Condition": {
-        "IpAddress": {
-          "aws:SourceIp": "35.156.47.70/32"
-        }
-      }
-    },
-    {
-      "Effect": "Allow",
-      "Principal": {
-        "AWS": "arn:aws:iam::874942657130:user/crowdbreaks-prd"
-      },
-      "Action": "es:*",
-      "Resource": "arn:aws:es:eu-central-1:874942657130:domain/crowdbreaks-prd/*"
-    }
-  ]
-}
-```
