@@ -1,10 +1,10 @@
+NOTE: Not used anymore, instead use API calls to the Flask API. This is just kept as a reference.
+
 * Elasticsearch domain: crowdbreaks-prd
 * AWS Region: Frankfurt (eu-central-1)
 * Elasticsearch bare url: http://search-crowdbreaks-prd-orwuhh6oylaqcwcwq456ksdecq.eu-central-1.es.amazonaws.com/
 
-### Access Required
-
-#### Signed requests from Heroku (not used anymore, instead use API calls)
+#### Signed requests from Heroku 
 
 - Via a signing gem and IAM user:
 User gem `faraday_middleware-aws-signers-v4` which provides signed requests for AWS. Initializer for the Crowdbreaks::Client has to be done using the bare host url + port (80) like so:
