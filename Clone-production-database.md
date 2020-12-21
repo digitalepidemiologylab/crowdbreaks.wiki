@@ -1,5 +1,3 @@
-# Clone production database to development
-
 ## Download production download backup
 ```bash
 heroku pg:backups:download --app crowdbreaks-prd
