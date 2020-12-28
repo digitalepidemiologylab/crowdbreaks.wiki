@@ -35,3 +35,29 @@ A free add-on that allows you to schedule rake tasks (background jobs) at specif
 For error reporting.
 ### Papertrail
 To search logs.
+
+# Secrets
+Make sure you have an active `application.yml`, by making a copy of the example file:
+```bash
+cp config/application.yml.example config/application.yml
+```
+You can either manually specify environment variables and secrets on the Heroku website, or push the secrets in `config/application.yml` to Heroku with the [Figaro gem](https://github.com/laserlemon/figaro):
+```bash
+# staging
+figaro heroku:set -e staging --app crowdbreaks-stg
+# production
+figaro heroku:set -e production --app crowdbreaks-prd
+```
+# Services
+## Mandrill
+[Mandrill/Mailchimp](https://mailchimp.com/) is used to send sign-up and status update emails.
+## AWS
+AWS credentials are required for full functionality.
+### S3
+S3 is required for storing annotation dumps and certain assets. You may create a bucket for each environment.
+### Elasticsearch service
+Elasticsearch is run as a service on AWS. It is accessed via signed requests. Elasticsearch is part of the [crowdbreaks-streamer](https://github.com/crowdbreaks/crowdbreaks-streamer) pipeline.
+## Recaptcha
+Captcha can be activated in order to avoid annotations by automatic scripts.
+## Twitter API keys
+Twitter API keys are used to check whether a tweet is still available or has been deleted/protected. Providing Twitter API keys is optional but necessary for full functionality.
