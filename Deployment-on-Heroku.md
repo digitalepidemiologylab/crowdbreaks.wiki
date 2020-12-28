@@ -32,6 +32,6 @@ A Redis instance, used for caching (`Rails.cache`), Sidekiq Jobs, and ActionCabl
 A free add-on that allows you to schedule rake tasks (background jobs) at specific time intervals. Read more about the schuduler [here](Heroku-scheduler).
 ## Optional add-ons
 ### Rollbar
-For error reporting
+For error reporting.
 ### Papertrail
-To search logs
+To search logs.
